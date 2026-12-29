@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>認字工作紙</title><link rel="manifest" href="manifest.json">
+<style>
+body{margin:0;font-family:system-ui,"PingFang HK","Microsoft JhengHei",sans-serif;background:#dfe8e2;color:#17352a}
+main{display:flex;flex-wrap:wrap;gap:16px;padding:12px;align-items:flex-start}
+form{flex:1 1 300px}label{display:block;margin:10px 0 2px;font-weight:600}
+input,select,textarea,button{font:inherit;box-sizing:border-box;width:100%;padding:8px;border:1px solid #6d8a7b;border-radius:4px;background:#fff;color:#17352a}
+button{background:#1f5c43;color:#fff;margin-top:8px}
+#view{flex:2 1 320px}canvas{width:100%;max-width:700px;display:block;background:#fff;border:1px solid #6d8a7b}
+h1{margin:0;padding:12px;font-size:1.3rem;background:#1f5c43;color:#fff}
+#view canvas+canvas{margin-top:16px}
+</style></head><body><h1>認字工作紙</h1><main>
+<form onsubmit="return false">
+<label>生字（可輸入多個，每字一頁）<textarea id="chars" rows="2">上</textarea></label>
+<label>正在設定的字<select id="cur"></select></label>
+<label>詞語（用空格分隔）<input id="words" placeholder="上面 早上"></label>
+<label>筆順修正（例：2,1,3；正確則留空）<input id="order"></label>
+<label>第2區 圖解字<select id="m2"><option value="auto">自動</option><option value="lib">內置圖案</option><option value="up">上載圖片</option><option value="text">只用文字</option></select></label>
+<label>內置圖案<select id="pic"></select></label>
+<label>上載圖片<input id="file" type="file" accept="image/*"></label>
+<label>圖解文字或提問<input id="q"></label>
+<label>第5區 題型<select id="m5"><option value="circle">圈一圈</option><option value="color">填色</option><option value="tick">加剔</option><option value="blank">詞語填字</option><option value="free">自訂題目</option></select></label>
+<label>混淆字<input id="wrong" placeholder="下土工"></label>
+<label>行數<input id="rows" type="number" min="1" max="4" value="3"></label>
+<label>每行字數<input id="cols" type="number" min="3" max="8" value="4"></label>
+<label>自訂題目（每行一題）<textarea id="free" rows="3"></textarea></label>
+<button id="all">預覽全部頁面</button><button id="pdf">匯出 PDF</button><button id="docx">匯出 Word</button><button id="off">下載以上生字供離線使用</button>
+<p id="msg" role="status"></p></form>
+<div id="view"></div></main>
+<script src="jszip.min.js"></script><script src="app.js"></script></body></html>
